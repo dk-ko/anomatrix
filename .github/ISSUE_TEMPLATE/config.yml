@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 💬 질문 또는 제안
+    url: https://github.com/dk-ko/anomatrix/discussions
+    about: 궁금한 점이나 제안이 있다면 Discussion 탭을 이용해주세요.
