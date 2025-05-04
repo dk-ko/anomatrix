@@ -10,6 +10,7 @@ repositories {
 }
 
 dependencies {
+    // TODO 구현할 때 필요한 것 추가
     testImplementation(kotlin("test"))
 }
 

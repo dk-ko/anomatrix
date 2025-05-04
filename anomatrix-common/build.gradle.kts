@@ -2,6 +2,8 @@ plugins {
     kotlin("jvm") version "1.9.22"
 }
 
+apply(plugin = "io.spring.dependency-management")
+
 group = "dev.anomatrix"
 version = "1.0-SNAPSHOT"
 
