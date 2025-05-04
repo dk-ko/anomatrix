@@ -13,7 +13,6 @@ repositories {
 }
 
 dependencies {
-    implementation(project(":anomatrix-starter"))
     implementation("org.springframework.boot:spring-boot-starter-web")
     testImplementation(kotlin("test"))
 }

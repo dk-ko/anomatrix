@@ -4,5 +4,9 @@ plugins {
 rootProject.name = "anomatrix"
 include("anomatrix-core")
 include("anomatrix-example")
-include("anomatrix-consumer")
 include("anomatrix-starter")
+include("anomatrix-front")
+include("anomatrix-alert")
+include("anomatrix-config")
+include("anomatrix-common")
+include("anomatrix-gateway")
