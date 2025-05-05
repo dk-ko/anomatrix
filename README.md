@@ -10,7 +10,27 @@ Anomatrix는 Kafka와 Redis 기반의 실시간 이상 거래 탐지 엔진 입�
 - PostgreSQL을 통한 이벤트 저장 및 분석
 
 ## 아키텍처 구성
-- TODO 
+### 이벤트 플로우
+![Flow Chart.png](image%2FFlow%20Chart.png)
+
+### 아키텍처
+![시스템 아키텍처v0.3.png](image%2F%EC%8B%9C%EC%8A%A4%ED%85%9C%20%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98v0.3.png)
+
+- API Gateway : 인증, 필터, 로깅
+- Anomatrix-front:
+    - 이벤트 유효성 검사
+    - Redis: 이벤트 ID 중복 체크
+    - Kafka: 중복이 아닌 이벤트만 전송
+- Kafka: 비동기 전송 및 장애 메세지 격리
+- anomatrix-core:
+    - kafka-consumer
+    - Redis: 룰 캐시 조회 (config-server에서 push 된 룰)
+    - 이상 여부 판단 및 저장 (추후 데이터 활용)
+    - Redis: 알림 중복 방지 키 저장
+- anomatrix-config:
+    - 룰 JSON 관리
+    - Redis Pub/Sub으로 Push
+- anomatrix-alert: Slack, Email 등으로 알림 발송
 
 ## 적용 사례
 - 3분 이내 5회 이상 송금 시 자동 차단
