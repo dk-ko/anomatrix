@@ -1,5 +1,7 @@
 plugins {
     kotlin("jvm") version "1.9.22"
+    kotlin("plugin.spring")
+    kotlin("plugin.jpa")
 }
 
 apply(plugin = "io.spring.dependency-management")
@@ -15,6 +17,7 @@ val springBootVersion: String by rootProject.extra
 
 dependencies {
     implementation("org.springframework.boot:spring-boot-starter-web:$springBootVersion")
+    implementation("org.springframework.boot:spring-boot-starter-data-jpa:$springBootVersion")
     testImplementation(kotlin("test"))
 }
 
