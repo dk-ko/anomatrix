@@ -3,6 +3,8 @@ package transaction.eventlog.entity
 import java.math.BigDecimal
 import java.time.Instant
 import jakarta.persistence.*
+import org.springframework.data.annotation.CreatedDate
+import java.time.LocalDateTime
 
 @Entity
 @Table(name = "event_log")
@@ -51,5 +53,9 @@ data class EventLog(
     val isSuccess: Boolean? = null,
 
     @Column(name = "channel")
-    val channel: String? = null
+    val channel: String? = null,
+
+    @CreatedDate
+    @Column(updatable = false)
+    val createdAt: LocalDateTime
 )
