@@ -1,9 +1,9 @@
-package transaction.service
+package dev.anomatrix.front.transaction.service
 
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
-import transaction.dto.TransactionEventDto
-import transaction.eventlog.service.EventLogService
+import dev.anomatrix.front.eventlog.service.EventLogService
+import dev.anomatrix.front.transaction.dto.TransactionEventDto
 
 @Service
 class TransactionEventService(

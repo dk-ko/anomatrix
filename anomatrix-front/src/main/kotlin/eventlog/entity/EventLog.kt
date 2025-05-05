@@ -1,4 +1,4 @@
-package transaction.eventlog.entity
+package dev.anomatrix.front.eventlog.entity
 
 import java.math.BigDecimal
 import java.time.Instant

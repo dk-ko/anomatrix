@@ -1,7 +1,7 @@
-package transaction.eventlog.service
+package dev.anomatrix.front.eventlog.service
 
 import org.springframework.stereotype.Service
-import transaction.eventlog.repository.EventLogRepository
+import dev.anomatrix.front.eventlog.repository.EventLogRepository
 
 @Service
 class EventLogService(

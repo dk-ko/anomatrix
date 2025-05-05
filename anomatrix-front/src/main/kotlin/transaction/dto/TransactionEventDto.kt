@@ -1,4 +1,4 @@
-package transaction.dto
+package dev.anomatrix.front.transaction.dto
 
 import java.math.BigDecimal
 import java.time.Instant
