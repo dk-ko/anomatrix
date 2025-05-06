@@ -18,6 +18,7 @@ val springBootVersion: String by rootProject.extra
 dependencies {
     implementation("org.springframework.boot:spring-boot-starter-web:$springBootVersion")
     implementation("org.springframework.boot:spring-boot-starter-data-jpa:$springBootVersion")
+    implementation("org.springframework.boot:spring-boot-starter-validation:$springBootVersion")
     testImplementation(kotlin("test"))
 }
 
