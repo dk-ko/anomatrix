@@ -14,7 +14,7 @@ import java.time.LocalDateTime
 data class EventLog(
     @Id
     @Column(name = "event_id", nullable = false, unique = true)
-    @field:Size(max = 23) // 데이터 포맷 : evt-20250506-abcdefghij
+    @field:Size(max = 23)
     val eventId: String,
 
     @Column(name = "event_type", nullable = false)
@@ -32,23 +32,24 @@ data class EventLog(
     @field:Size(max = 50)
     val userId: String,
 
-    @Column(name = "account_id_from")
+    @Column(name = "card_id", nullable = false)
     @field:Size(max = 50)
-    val accountIdFrom: String? = null,
+    val cardId: String,
 
-    @Column(name = "account_id_to")
+    @Column(name = "merchant_id", nullable = false)
     @field:Size(max = 50)
-    val accountIdTo: String? = null,
+    val merchantId: String,
 
-    @Column(name = "account_created_at")
-    val accountCreatedAt: Instant? = null,
+    @Column(name = "merchant_category", nullable = false)
+    @field:Size(max = 10)
+    val merchantCategory: String,
 
-    @Column(name = "amount", precision = 20, scale = 2)
-    val amount: BigDecimal? = null,
+    @Column(name = "amount", nullable = false, precision = 20, scale = 2)
+    val amount: BigDecimal,
 
-    @Column(name = "currency")
+    @Column(name = "currency", nullable = false)
     @field:Size(max = 3)
-    val currency: String? = null,
+    val currency: String,
 
     @Column(name = "device_id")
     @field:Size(max = 100)
@@ -62,14 +63,18 @@ data class EventLog(
     @field:Size(max = 30)
     val location: String? = null,
 
-    @Column(name = "is_success")
-    val isSuccess: Boolean? = null,
+    @Column(name = "country")
+    @field:Size(max = 2)
+    val country: String? = null,
 
-    @Column(name = "channel")
+    @Column(name = "is_success", nullable = false)
+    val isSuccess: Boolean,
+
+    @Column(name = "channel", nullable = false)
     @field:Size(max = 50)
-    val channel: String? = null,
+    val channel: String,
 
     @CreatedDate
     @Column(updatable = false)
-    val createdAt: LocalDateTime
+    var createdAt: LocalDateTime? = null
 )
