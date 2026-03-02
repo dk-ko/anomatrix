@@ -30,17 +30,18 @@ services:
     ports:
       - "6379:6379"
 
-  postgres:
-    image: postgres:15
-    container_name: postgres
+  mariadb:
+    image: mariadb:11
+    container_name: mariadb
     ports:
-      - "5432:5432"
+      - "3306:3306"
     environment:
-      POSTGRES_USER: anomatrix
-      POSTGRES_PASSWORD: anomatrix
-      POSTGRES_DB: anomatrix
+      MARIADB_USER: anomatrix
+      MARIADB_PASSWORD: anomatrix
+      MARIADB_ROOT_PASSWORD: anomatrix
+      MARIADB_DATABASE: anomatrix
     volumes:
-      - pgdata:/var/lib/postgresql/data
+      - mariadb_data:/var/lib/mysql
 
 volumes:
-  pgdata:
+  mariadb_data:
