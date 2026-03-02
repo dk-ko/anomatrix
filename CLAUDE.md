@@ -119,6 +119,6 @@ the<io.spring.gradle.dependencymanagement.dsl.DependencyManagementExtension>().a
   - fix: 버그 수정
   - refactor: 리팩토링
   - docs: 문서 수정
-- PR 설명: 변경 내용, 테스트 방법, 주의사항 포함
+- PR 설명: 변경 내용, 테스트 방법, 주의사항 포함, PR 제목은 "#이슈번호 | 내용" 형태로 
 - 커밋은 작은 단위로 나눠서 할 것
 ```
