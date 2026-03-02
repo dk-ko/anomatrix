@@ -11,7 +11,7 @@ import java.time.Instant
 data class TransactionEventDto(
     @field:NotBlank(message = "eventId는 필수입니다")
     @field:Size(max = 23, message = "eventId는 최대 23자입니다")
-    @field:Pattern(regexp = "^evt-\\d{8}-.{10}$", message = "eventId 형식이 올바르지 않습니다 (evt-yyyyMMdd-xxxxxxxxxx)")
+    @field:Pattern(regexp = "^evt-\\d{8}-[a-zA-Z0-9]{10}$", message = "eventId 형식이 올바르지 않습니다 (evt-yyyyMMdd-xxxxxxxxxx)")
     val eventId: String,
 
     @field:NotBlank(message = "eventType은 필수입니다")
