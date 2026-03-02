@@ -23,28 +23,9 @@ jobs:
       - uses: anthropics/claude-code-action@v1
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
-          github_token: ${{ secrets.GITHUB_TOKEN }}
           prompt: |
-            이 PR의 변경사항을 리뷰해줘. 한국어로 작성해줘.
-
-            반드시 이 PR에 리뷰 코멘트를 남겨줘.
-            gh CLI를 사용해서 리뷰를 등록해줘:
-            gh pr review --comment --body "리뷰 내용"
-
-            리뷰 형식:
-            ## 📝 코드 리뷰 결과
-
-            ### 요약
-            (변경사항 요약)
-
-            ### 발견된 이슈
-            (이슈가 있으면 심각도와 함께 나열)
-            - 🔴 심각: ...
-            - 🟡 주의: ...
-            - 🔵 제안: ...
-
-            (이슈가 없으면)
-            ✅ 특별한 문제가 발견되지 않았습니다.
+            이 PR의 변경사항을 코드 리뷰해줘. 한국어로 작성해줘.
+            PR에 리뷰 코멘트를 남겨줘.
 
             리뷰할 관점:
             1. 버그 및 논리 오류
@@ -52,7 +33,10 @@ jobs:
             3. 성능 이슈
             4. 에러 핸들링 누락
 
-            리뷰할 이슈가 없더라도 반드시 리뷰 코멘트를 남겨줘.
+            각 이슈에 심각도를 표시해줘:
+            🔴 심각 / 🟡 주의 / 🔵 제안
+
+            이슈가 없으면 "✅ 특별한 문제가 발견되지 않았습니다"로 코멘트해줘.
 
   mention-review:
     runs-on: ubuntu-latest
