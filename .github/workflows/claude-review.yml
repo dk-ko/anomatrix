@@ -23,6 +23,8 @@ jobs:
       - uses: anthropics/claude-code-action@v1
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          show_full_output: true
           prompt: |
             이 PR의 변경사항을 코드 리뷰해줘. 한국어로 작성해줘.
             PR에 리뷰 코멘트를 남겨줘.
