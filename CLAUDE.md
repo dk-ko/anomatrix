@@ -71,10 +71,11 @@ src/main/kotlin/
 
 ## Git 컨벤션
 
-- **브랜치 네이밍**: `feature/#[이슈번호]-[설명]`
+- **브랜치 네이밍**: `feature/#[이슈번호]-[설명]` 또는 `fix/#[이슈번호]-[설명]`
 - **커밋 형식**: `#[이슈번호] | [타입]: [설명]` (예: `#16 | feat: EventLog JPA 설정 추가`)
 - **커밋 타입**: `feat`, `fix`, `chore`, `docs`, `refactor`, `test`
-- **PR/이슈 설명**: 한국어로 작성
+- **커밋 단위**: 작은 단위로 나눠서 커밋할 것
+- **PR 설명**: 변경 내용, 테스트 방법, 주의사항 포함, 한국어로 작성
 
 ## 인프라 (docker-compose.yml)
 
@@ -111,14 +112,3 @@ the<io.spring.gradle.dependencymanagement.dsl.DependencyManagementExtension>().a
 ### 알려진 제약 — Kafka 발행 실패 시 멱등성 키 불일치
 
 `@Transactional` 내에서 DB 저장 후 Kafka 발행이 실패하면, DB는 롤백되지만 Redis 멱등성 키는 남아있어 재시도 시 409 중복 응답이 발생할 수 있다. 추후 Transactional Outbox 패턴 도입을 검토해야 한다.
-
-# Git 규칙
-- 브랜치 이름: feature/기능명 또는 fix/버그명
-- 커밋 메시지: 한국어로 작성, Conventional Commits 형식
-  - feat: 새 기능
-  - fix: 버그 수정
-  - refactor: 리팩토링
-  - docs: 문서 수정
-- PR 설명: 변경 내용, 테스트 방법, 주의사항 포함
-- 커밋은 작은 단위로 나눠서 할 것
-```

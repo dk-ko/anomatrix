@@ -11,7 +11,7 @@ import java.time.LocalDateTime
 @Entity
 @Table(name = "event_log")
 @EntityListeners(AuditingEntityListener::class)
-data class EventLog(
+class EventLog(
     @Id
     @Column(name = "event_id", nullable = false, unique = true)
     @field:Size(max = 23)
@@ -77,4 +77,14 @@ data class EventLog(
     @CreatedDate
     @Column(updatable = false)
     var createdAt: LocalDateTime? = null
-)
+) {
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is EventLog) return false
+        return eventId == other.eventId
+    }
+
+    override fun hashCode(): Int = eventId.hashCode()
+
+    override fun toString(): String = "EventLog(eventId='$eventId', eventType='$eventType', userId='$userId')"
+}
