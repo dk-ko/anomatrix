@@ -1,5 +1,6 @@
 package dev.anomatrix.front.transaction.controller
 
+import dev.anomatrix.front.config.ApiResponse
 import dev.anomatrix.front.transaction.dto.TransactionEventDto
 import dev.anomatrix.front.transaction.service.TransactionEventService
 import jakarta.validation.Valid
@@ -15,8 +16,14 @@ class TransactionEventController(
     @PostMapping("/transaction-event")
     fun createTransactionEvent(
         @Valid @RequestBody event: TransactionEventDto,
-    ): ResponseEntity<Map<String, String>> {
+    ): ResponseEntity<ApiResponse> {
         transactionEventService.publishTransactionEvent(event)
-        return ResponseEntity.ok(mapOf("status" to "accepted", "eventId" to event.eventId))
+        return ResponseEntity.ok(
+            ApiResponse(
+                status = 200,
+                message = "이벤트 수신 완료",
+                data = mapOf("eventId" to event.eventId),
+            )
+        )
     }
 }
