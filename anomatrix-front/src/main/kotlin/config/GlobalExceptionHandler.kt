@@ -14,25 +14,25 @@ class GlobalExceptionHandler {
     private val log = LoggerFactory.getLogger(javaClass)
 
     @ExceptionHandler(MethodArgumentNotValidException::class)
-    fun handleValidation(ex: MethodArgumentNotValidException): ResponseEntity<Map<String, Any>> {
+    fun handleValidation(ex: MethodArgumentNotValidException): ResponseEntity<ApiResponse> {
         val errors = ex.bindingResult.fieldErrors.associate { it.field to (it.defaultMessage ?: "유효하지 않은 값") }
         return ResponseEntity.badRequest().body(
-            mapOf("status" to 400, "error" to "유효성 검증 실패", "details" to errors)
+            ApiResponse(status = 400, message = "유효성 검증 실패", data = errors)
         )
     }
 
     @ExceptionHandler(DuplicateEventException::class)
-    fun handleDuplicate(ex: DuplicateEventException): ResponseEntity<Map<String, Any>> {
+    fun handleDuplicate(ex: DuplicateEventException): ResponseEntity<ApiResponse> {
         return ResponseEntity.status(HttpStatus.CONFLICT).body(
-            mapOf("status" to 409, "error" to (ex.message ?: "중복 이벤트"))
+            ApiResponse(status = 409, message = ex.message ?: "중복 이벤트")
         )
     }
 
     @ExceptionHandler(Exception::class)
-    fun handleGeneral(ex: Exception): ResponseEntity<Map<String, Any>> {
+    fun handleGeneral(ex: Exception): ResponseEntity<ApiResponse> {
         log.error("처리되지 않은 예외 발생", ex)
         return ResponseEntity.internalServerError().body(
-            mapOf("status" to 500, "error" to "서버 내부 오류가 발생했습니다")
+            ApiResponse(status = 500, message = "서버 내부 오류가 발생했습니다")
         )
     }
 }
