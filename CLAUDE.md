@@ -119,6 +119,20 @@ the<io.spring.gradle.dependencymanagement.dsl.DependencyManagementExtension>().a
   - fix: 버그 수정
   - refactor: 리팩토링
   - docs: 문서 수정
-- PR 설명: 변경 내용, 테스트 방법, 주의사항 포함, PR 제목은 "#이슈번호 | 내용" 형태로 
+- PR 설명: 변경 내용, 테스트 방법, 주의사항 포함
 - 커밋은 작은 단위로 나눠서 할 것
-```
+
+# PR 규칙
+- PR 제목 형식: #이슈번호 | 타입: 설명
+  - 예시: #13 | feat: 이상거래 탐지 룰 엔진 구현
+  - 예시: #7 | fix: WebSocket 연결 끊김 오류 수정
+  - 예시: #21 | refactor: 탐지 엔진 모듈 분리
+- 타입: feat, fix, refactor, docs, test, chore
+- PR 생성 전에 반드시 관련 이슈 번호를 확인할 것
+- PR 본문에 "Closes #이슈번호" 포함하여 머지 시 이슈 자동 종료
+
+# 커밋 규칙
+- 커밋 메시지 형식: #이슈번호 | 타입: 설명
+  - 예시: #13 | feat: 규칙 기반 탐지 엔진 구현
+  - 예시: #7 | fix: Redis 연결 타임아웃 처리
+- 하나의 커밋에 하나의 작업만 포함
